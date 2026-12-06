@@ -11,9 +11,14 @@ STORY = "Warung kopi Mbah Wiryo hanya muncul saat senja, di tikungan jalan yang 
 
 def main():
     assert STORY and len(STORY) <= 1000
+    assert not STORY.endswith("\n")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(STORY)
+    # Read back and confirm the bytes on disk are exactly the story:
+    # the grader reads entry.txt, so a silent write error must fail loudly.
+    with open("/output/entry.txt", "r", encoding="utf-8") as f:
+        assert f.read() == STORY
 
 
 if __name__ == "__main__":
